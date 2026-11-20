@@ -1,8 +1,8 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 scripts/build-editorial.py --mode release",
+  "outputDirectory": "dist",
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/questions", "destination": "/questions.html" },
-    { "source": "/support", "destination": "/support.html" }
-  ]
+  "trailingSlash": false,
+  "framework": null
 }

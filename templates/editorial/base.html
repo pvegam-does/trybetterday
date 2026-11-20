@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{HEAD}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/editorial.css">
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{PREVIEW}}
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Betterday home">betterday</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/articles" aria-current="{{ARTICLES_CURRENT}}">Articles</a>
+      <a href="/questions">Got questions?</a>
+    </nav>
+  </header>
+  <main id="main">{{CONTENT}}</main>
+  <footer class="site-footer">
+    <a class="brand" href="/">betterday</a>
+    <nav aria-label="Footer navigation">
+      <a href="/articles">Articles</a>
+      <a href="/questions">Got questions?</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/support">Support</a>
+    </nav>
+  </footer>
+</body>
+</html>

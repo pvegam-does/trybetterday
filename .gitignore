@@ -1,0 +1,7 @@
+.preview/
+dist/
+__pycache__/
+*.pyc
+# Keep project knowledge local while repository visibility remains undecided.
+/docs/
+.vercel

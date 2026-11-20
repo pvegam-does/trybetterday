@@ -1,0 +1,35 @@
+{
+  "status": "approved",
+  "preview_enabled": false,
+  "content_id": "voice-journaling-vs-writing",
+  "slug": "voice-journaling-vs-writing-which-fits-your-evening",
+  "language": "en-US",
+  "title": "Voice Journaling vs. Writing: Which Fits Your Evening?",
+  "seo_title": "Voice Journaling vs. Writing: How to Choose Tonight",
+  "description": "Choose voice or writing for tonight's reflection by considering who might hear you, what you feel like doing, and what you want to revisit later.",
+  "body_file": "voice-journaling-vs-writing.en-US.html",
+  "author": null,
+  "published": "2026-11-20",
+  "updated": null,
+  "sources": [],
+  "related": [
+    "reflect-on-your-day-without-writing"
+  ],
+  "product_invitation": false,
+  "handoff": {
+    "contract_version": "1.0",
+    "delivery_id": "voice-journaling-vs-writing-r3-en-US-2026-11-20-01",
+    "editorial_revision": "r3 con subtítulo",
+    "source_delivery_status": "prepared",
+    "manifest_sha256": "a095574ae238ace24ae026ae603fb52a6eb514e63b0f3fe6ee472919d77720a8",
+    "payload_sha256": {
+      "article.md": "238d13007f99a0f2d3f258d82bf568d7de027e94f918b02a33e41cc42ebf665c",
+      "metadata.md": "85a8f1d3e1c5bfb58d236a02b437985836f61a67876706914c16e834b5b29d31"
+    },
+    "body_sha256": "0b6bf601b7623de261989f06c0526f7cc065b845ed4cf0c6e0626152f7adc11b",
+    "metadata_approval_decision": "C-voice-metadata-D07",
+    "release_approval_decision": "WEB-04",
+    "conversion": "editorial-markdown-subset/1"
+  },
+  "subtitle": "A practical comparison of speaking and writing, based on your surroundings, what feels workable, and what you want to keep."
+}

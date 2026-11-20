@@ -1,0 +1,33 @@
+{
+  "status": "approved",
+  "preview_enabled": false,
+  "content_id": "how-to-reflect-on-your-day",
+  "slug": "reflect-on-your-day-without-writing",
+  "language": "en-US",
+  "title": "How to Reflect on Your Day When You Don't Feel Like Writing",
+  "seo_title": "How to Reflect on Your Day When You Don't Feel Like Writing",
+  "description": "Talk through the day, starting with what you remember. Choose an ordinary detail to explore, with alternatives when you can't speak privately and no lesson required.",
+  "body_file": "how-to-reflect-on-your-day.en-US.html",
+  "author": null,
+  "published": "2026-11-20",
+  "updated": null,
+  "sources": [],
+  "related": [],
+  "product_invitation": false,
+  "handoff": {
+    "contract_version": "1.0",
+    "delivery_id": "how-to-reflect-on-your-day-v4-revised-en-US-2026-11-20-01",
+    "editorial_revision": "v4 revisada",
+    "source_delivery_status": "prepared",
+    "manifest_sha256": "15727ffe3019328d2b7ec26681bb7e59f0dcff3edf8b3d54ad87a6f3b5b2d55a",
+    "payload_sha256": {
+      "article.md": "1bdbd6beef8c20898f2a41b505eae8f2df36194f827099d4b9f54e538a182221",
+      "metadata.md": "cd74bb460f1476b8332a5480ff72cf8945024aad1860829884adef5ec0a8df20"
+    },
+    "body_sha256": "81ca8c68d0fc1b3c6d1665913547f89df2378e519ed38cdbb69ca7e146bcaac8",
+    "metadata_approval_decision": "WEB-01",
+    "release_approval_decision": "WEB-02",
+    "conversion": "editorial-markdown-subset/1"
+  },
+  "replaces_sample": "reflect-without-writing"
+}

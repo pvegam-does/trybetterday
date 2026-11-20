@@ -1,0 +1,8 @@
+# Internal project documentation is not needed by Vercel CLI deployments.
+docs/
+README.md
+.preview/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
