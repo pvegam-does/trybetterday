@@ -19,6 +19,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://www.trybetterday.com"
+APP_STORE_URL = "https://apps.apple.com/app/id6755939832"
 INDEXABLE_EXISTING = {"/", "/questions", "/privacy", "/support"}
 TEMPLATES = ROOT / "templates/editorial"
 CONTENT = ROOT / "content/articles"
@@ -117,19 +118,68 @@ def preview_label(article, css_class):
     return f'<p class="{css_class}">{text}</p>' if text else ""
 
 
-def metadata(title, description, path, preview, structured=None):
-    title = ("Editorial preview — " if preview else "") + title
-    head = f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(description, quote=True)}">'
+def discovery_metadata(title, description, path, preview, structured=None, kind="website"):
+    """Shared discovery signals for source pages and generated editorial pages."""
+    head = ''
     if preview:
-        head += '\n<meta name="robots" content="noindex, nofollow">'
+        head += '<meta name="robots" content="noindex, nofollow">'
     else:
         url = escape(ORIGIN + path, quote=True)
-        head += f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
+        head += f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
+    head += '\n<meta property="og:site_name" content="Betterday">\n<meta property="og:locale" content="en_US">'
     head += f'\n<meta property="og:title" content="{escape(title, quote=True)}">\n<meta property="og:description" content="{escape(description, quote=True)}">'
-    head += '\n<meta property="og:type" content="' + ('article' if structured else 'website') + '">'
+    head += f'\n<meta property="og:type" content="{kind}">'
     if structured and not preview:
         head += '\n<script type="application/ld+json">' + json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c") + '</script>'
     return head
+
+
+def metadata(title, description, path, preview, structured=None):
+    title = ("Editorial preview — " if preview else "") + title
+    head = f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(description, quote=True)}">'
+    return head + '\n' + discovery_metadata(title, description, path, preview, structured,
+        kind="article" if structured else "website")
+
+
+class SourceMetadata(HTMLParser):
+    """Read the actual source title and description rather than duplicating them."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_title = False
+        self.title = ''
+        self.description = ''
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta" and attributes.get("name") == "description":
+            self.description = attributes.get("content", '')
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, text):
+        if self.in_title:
+            self.title += text
+
+
+def home_structured_data(title, description):
+    # Describe the product and its official home. Do not invent ratings or prices
+    # to qualify for Google's separate software-app rich result requirements.
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": ORIGIN + "/#website", "name": "Betterday",
+         "url": ORIGIN + "/", "inLanguage": "en-US"},
+        {"@type": "WebPage", "@id": ORIGIN + "/#webpage", "url": ORIGIN + "/",
+         "name": title, "description": description, "inLanguage": "en-US",
+         "isPartOf": {"@id": ORIGIN + "/#website"}, "mainEntity": {"@id": ORIGIN + "/#app"}},
+        {"@type": "MobileApplication", "@id": ORIGIN + "/#app", "name": "Betterday",
+         "url": ORIGIN + "/", "description": description, "operatingSystem": "iOS",
+         "availableOnDevice": "iPhone", "applicationCategory": "LifestyleApplication",
+         "installUrl": APP_STORE_URL, "sameAs": [APP_STORE_URL]},
+    ]}
 
 
 def page(content, head, preview, current="false"):
@@ -167,6 +217,7 @@ def article_page(article, articles, preview):
         BODY=article["body"], SOURCES=sources, RELATED=related_html, PRODUCT=product)
     data = {"@context": "https://schema.org", "@type": "Article", "headline": article["title"],
         "description": article["description"], "inLanguage": article["language"],
+        "isPartOf": {"@id": ORIGIN + "/#website"},
         "mainEntityOfPage": ORIGIN + article_path(article), "publisher": {"@type": "Organization", "name": "Betterday", "url": ORIGIN}}
     for field, prop in (("published", "datePublished"), ("updated", "dateModified")):
         if article.get(field):
@@ -180,13 +231,17 @@ def article_page(article, articles, preview):
 
 def adapt_existing(html, path, articles, preview):
     # public/ is the deployed source; root-level legacy copies remain untouched.
-    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/editorial.css">\n</head>')
-    html = html.replace('</head>', FAVICON_LINKS + '\n</head>')
+    source = SourceMetadata()
+    source.feed(html)
+    if not source.title.strip() or not source.description.strip():
+        raise ValueError(f"{path}: source page needs a title and description")
+    structured = home_structured_data(source.title, source.description) if path == "/" else None
+    head = discovery_metadata(source.title, source.description, path, preview, structured)
+    html = html.replace('</head>', head + '\n</head>', 1)
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/editorial.css">\n</head>', 1)
+    html = html.replace('</head>', FAVICON_LINKS + '\n</head>', 1)
     if preview:
-        html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>')
         html = html.replace('<body>', '<body>' + NOTICE, 1)
-    else:
-        html = html.replace('</head>', f'<link rel="canonical" href="{ORIGIN}{path}">\n</head>')
     if articles:
         html = html.replace('<div class="nav-links">', '<div class="nav-links"><a href="/articles">Articles</a>', 1)
         html = html.replace('<div class="footer-links">', '<div class="footer-links"><a href="/articles">Articles</a>', 1)
@@ -231,7 +286,12 @@ def build(preview):
     urls = []
     for file in sorted((ROOT / "public").glob("*.html")):
         path = "/" if file.stem == "index" else "/" + file.stem
-        (output / file.name).write_text(adapt_existing(file.read_text(), path, articles, preview))
+        # /help was an outdated beta guide with a different contact address.
+        # Vercel redirects it; other static servers get the current support page
+        # and its canonical URL instead of conflicting product information.
+        source_file = ROOT / "public/support.html" if path == "/help" else file
+        canonical_path = "/support" if path == "/help" else path
+        (output / file.name).write_text(adapt_existing(source_file.read_text(), canonical_path, articles, preview))
         if path in INDEXABLE_EXISTING:
             urls.append(path)
     content = template("index.html", LIST_LABEL="A first read" if len(articles) == 1 else "Browse the articles",

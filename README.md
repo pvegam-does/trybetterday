@@ -31,6 +31,57 @@ Los borradores quedan excluidos. `vercel.json` configura esa construcción y sir
 Artículo: https://www.trybetterday.com/articles/reflect-on-your-day-without-writing
 Evidencia y recibo: `docs/articles/handoffs/production/` y `docs/articles/handoffs/outgoing/`.
 
+## Descubrimiento en buscadores
+
+`public/` es la fuente de las páginas existentes; las copias HTML de la raíz son
+antiguas y no se despliegan. Publicar siempre la salida de `--mode release` en
+`dist/`, con la configuración de `vercel.json`.
+
+Para publicar de forma duradera, confirmar los cambios en Git y enviarlos a
+`main`, que activa la publicación de Vercel. Un despliegue manual desde archivos
+locales sin confirmar puede ser sustituido por una publicación posterior desde
+Git que no los contenga. Antes de publicar, ejecutar las comprobaciones anteriores
+y verificar que la salida conserva los artículos aprobados y el favicon.
+
+La construcción añade canonical y Open Graph a las páginas, describe la web y
+la app mediante WebSite/MobileApplication JSON-LD en la portada y enlaza los
+artículos con la identidad del sitio. `/help` se redirige permanentemente a
+`/support`; su HTML generado también usa el contenido y canonical de soporte.
+`robots.txt` permite el rastreo, incluido OAI-SearchBot, y anuncia el sitemap.
+La maqueta conserva `noindex` y no emite canonical ni JSON-LD de producción.
+`check-editorial.py` comprueba estas condiciones; no demuestra indexación real.
+
+Después de publicar:
+
+1. Verificar la propiedad de dominio `trybetterday.com` en
+   [Google Search Console](https://search.google.com/search-console/). Revisar
+   Indexación de páginas e inspeccionar `https://www.trybetterday.com/`: resultado
+   de indexación, último rastreo, canonical declarada y elegida por Google.
+   Comparar el informe de indexación con la prueba de URL publicada.
+2. Enviar `https://www.trybetterday.com/sitemap.xml`. Solicitar indexación de la
+   portada y de los artículos publicados después de resolver los motivos que
+   indique Search Console. Repetir solicitudes no acelera el rastreo.
+3. En App Store Connect, revisar cada localización: Marketing URL =
+   `https://www.trybetterday.com/`; Support URL =
+   `https://www.trybetterday.com/support`; Privacy Policy URL =
+   `https://www.trybetterday.com/privacy`. Aplicar los cambios cuando lo permita
+   el estado de la versión y comprobar después la ficha pública.
+4. Revisar enlaces en perfiles y menciones existentes para que identifiquen la
+   web oficial, además de la descarga. Medir impresiones y clics de consultas de
+   marca y enlaces de referencia; añadir contenido que responda dudas reales.
+
+El marcado de la app describe hechos públicos; no inventa precios ni reseñas
+para obtener resultados enriquecidos. No se promete indexación, posición o cita
+de asistentes. Las bases SEO también se aplican a la búsqueda con IA de Google;
+no exige un archivo `llms.txt`. Permitir OAI-SearchBot habilita acceso para
+búsqueda, pero no garantiza aparecer en las respuestas de ChatGPT.
+
+Referencias: [Google: nombre del sitio](https://developers.google.com/search/docs/appearance/site-names),
+[Google: IA y tu web](https://developers.google.com/search/docs/appearance/ai-features),
+[Google: solicitar rastreo](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl),
+[OpenAI: rastreadores](https://developers.openai.com/api/docs/bots),
+[Apple: Marketing URL y Support URL](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information).
+
 ## Documentación de trabajo
 
 La investigación, los criterios, las decisiones y el procedimiento de publicación

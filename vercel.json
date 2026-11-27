@@ -4,5 +4,8 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/help", "destination": "/support", "permanent": true }
+  ],
   "framework": null
 }
