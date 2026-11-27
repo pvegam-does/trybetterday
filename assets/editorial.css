@@ -71,6 +71,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .sources h2 { font-size: 1.5rem; font-weight: 500; }
 .sources li { margin-bottom: 12px; }
 .editorial-end { text-align: center; margin: 48px 0; font-size: 1.7rem; color: #526f52; }
+.editorial-end span { font-variant-emoji: text; }
 .product-invitation { background: #e7ebd9; border: 1px solid var(--line); border-radius: 3px; padding: 32px 36px; margin-top: 52px; }
 .product-invitation h2 { margin: 0 0 14px; font-size: 2rem; line-height: 1.12; font-weight: 500; letter-spacing: -.03em; }
 .product-invitation p { margin: 0 0 20px; font-size: 1.2rem; line-height: 1.5; color: var(--muted); }

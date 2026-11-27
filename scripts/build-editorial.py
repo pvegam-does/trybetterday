@@ -23,6 +23,7 @@ INDEXABLE_EXISTING = {"/", "/questions", "/privacy", "/support"}
 TEMPLATES = ROOT / "templates/editorial"
 CONTENT = ROOT / "content/articles"
 NOTICE = '<p class="preview-notice"><strong>Local editorial preview.</strong> This is not the live website.</p>'
+FAVICON_LINKS = '<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-betterday-192.png">'
 
 
 def template(name, **values):
@@ -180,6 +181,7 @@ def article_page(article, articles, preview):
 def adapt_existing(html, path, articles, preview):
     # public/ is the deployed source; root-level legacy copies remain untouched.
     html = html.replace('</head>', '<link rel="stylesheet" href="/assets/editorial.css">\n</head>')
+    html = html.replace('</head>', FAVICON_LINKS + '\n</head>')
     if preview:
         html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>')
         html = html.replace('<body>', '<body>' + NOTICE, 1)
