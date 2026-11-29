@@ -246,7 +246,7 @@ class EditorialChecks(unittest.TestCase):
         self.assertEqual(app["sameAs"], [app["installUrl"]])
         for field in ("offers", "aggregateRating", "review"):
             self.assertNotIn(field, app)
-        self.assertIn("Betterday is a daily voice reflection app for iPhone.", html.split('<body>')[1])
+        self.assertIn("Betterday is a voice journal and daily reflection app for iPhone.", html.split('<body>')[1])
 
     def test_preview_has_no_production_discovery_signals(self):
         output = self.generate(True)
