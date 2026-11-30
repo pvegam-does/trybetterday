@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>betterday – Privacy Policy</title>
-  <meta name="description" content="Privacy Policy for betterday." />
+  <meta name="description" content="How betterday handles your recordings, reflections, account data, and AI processing, and how to manage or delete your data." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
@@ -133,6 +133,20 @@
     }
 
     .toc h2 { margin-top: 0; }
+
+    a { overflow-wrap: anywhere; }
+    [id] { scroll-margin-top: 20px; }
+
+    a:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 560px) {
+      main { padding: 24px 16px 40px; }
+      .card { padding: 24px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -140,14 +154,14 @@
     <article class="card">
       <header>
         <h1>Privacy Policy for betterday</h1>
-        <p class="muted">Last Updated: June 21, 2026</p>
+        <p class="muted">Last updated: <time datetime="2026-11-30">November 30, 2026</time><br />Updated for app version 1.3.8</p>
       </header>
 
-      <nav class="toc">
+      <nav class="toc" aria-labelledby="table-of-contents">
         <h2 id="table-of-contents">Table of contents</h2>
         <ul class="toc-list">
           <li><a href="#introduction">1. Introduction</a></li>
-          <li><a href="#high-level-summary">2. High-level summary (TL;DR)</a></li>
+          <li><a href="#high-level-summary">2. At a glance</a></li>
           <li>
             <a href="#what-data-we-collect">3. What data we collect</a>
             <ul>
@@ -160,7 +174,7 @@
             </ul>
           </li>
           <li><a href="#how-we-use-your-data">4. How we use your data</a></li>
-          <li><a href="#how-ai-and-speech-processing-works">5. How AI and speech processing works</a></li>
+          <li><a href="#how-ai-and-speech-processing-works">5. How recordings and AI processing work</a></li>
           <li>
             <a href="#where-and-how-we-store-data">6. Where and how we store data</a>
             <ul>
@@ -189,33 +203,24 @@
 
       <section id="introduction">
         <h2>1. Introduction</h2>
-        <p>Welcome to betterday.</p>
-        <p>betterday is a voice-first reflection app for iPhone that helps you reflect on your day, track your mood, notice patterns, and receive AI-powered outputs such as Daily Mirror and weekly reports.</p>
-        <p>This privacy policy explains:</p>
-        <ul>
-          <li>What data we collect</li>
-          <li>How we use it</li>
-          <li>With whom we share it</li>
-          <li>How AI-related processing works</li>
-          <li>What choices and rights you have</li>
-        </ul>
+        <p>betterday is a voice-first reflection app for iPhone. It helps you record your day, track your mood, and revisit daily reflections and weekly reports.</p>
+        <p>This policy explains what data we collect, how we use and store it, which providers process it, and how you can manage or delete it.</p>
         <p>When we say “we”, “our”, or “betterday”, we mean the betterday app and its individual developer/operator.</p>
         <p>When we say “you”, we mean you, the user of the app.</p>
         <p>By using betterday, you agree to this privacy policy. If you do not agree, please do not use the app.</p>
       </section>
 
       <section id="high-level-summary">
-        <h2>2. High-level summary (TL;DR)</h2>
+        <h2>2. At a glance</h2>
         <ul>
-          <li>We collect the data needed to run betterday, including sign-in data, your reflections, moods, routines, and generated insights.</li>
-          <li>We may let you try parts of the app using an anonymous Firebase account before you create a full account.</li>
-          <li>Your main app data is stored in Firebase / Google Cloud and linked to an internal account ID.</li>
-          <li>betterday uses AI services through Firebase AI / Google AI for features such as transcription, activity extraction, Daily Mirror, weekly reports, and related analysis features.</li>
-          <li>While you record, the app may also use Apple Speech recognition to detect routine-related words in real time. The app prefers on-device processing when available, but some Apple speech processing may use Apple’s service depending on device and language support.</li>
-          <li>We do not sell your personal data.</li>
-          <li>We do not use your data for targeted advertising or cross-app advertising tracking.</li>
-          <li>Subscription handling is provided through Apple’s App Store and RevenueCat. We do not collect or store your full payment card details.</li>
-          <li>You can delete saved entries where supported and can delete your account and associated data from inside the app.</li>
+          <li>We process your sign-in details, reflections, moods, activities, weekly focus, and generated insights to provide the app.</li>
+          <li>Your audio is sent to Google through Firebase AI Logic for transcription. Relevant reflection content is also sent to generate daily reflections and reports. Processing requires an internet connection.</li>
+          <li>Words you add in <strong>Words to recognize</strong> are saved on your device and sent as context with transcription requests.</li>
+          <li>A completed entry is saved on your iPhone, then synced to your account in Firebase / Google Cloud. The completed guest tryout entry stays locally until you sign in and add it to your account.</li>
+          <li>Temporary audio may remain on your device during processing or retries and is removed after saving. This local deletion is separate from Google’s handling of data sent for processing.</li>
+          <li>We do not sell your personal data or use it for targeted advertising or cross-app advertising tracking.</li>
+          <li>Apple’s App Store and RevenueCat handle subscriptions. We do not collect your full payment card details.</li>
+          <li>You can delete saved entries and your account in the app. For privacy requests, contact <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>.</li>
         </ul>
       </section>
 
@@ -244,11 +249,11 @@
           <li>Activities, themes, categories, or routine outcomes extracted from your reflection</li>
           <li>Intentions you create for Weekly Compass</li>
           <li>AI-generated aliases or related terms used to better recognize intention mentions</li>
-          <li>Locally stored recognition terms, such as names, projects, or places you add to improve recognition</li>
+          <li>Words you add to help transcription, such as names, projects, or places; these are saved locally and included as context in transcription requests</li>
           <li>Activity detail preferences that affect how detailed generated activity descriptions should be</li>
-          <li>Daily Mirror text generated from a saved reflection</li>
+          <li>Generated daily closing reflections shown under <strong>Worth noticing</strong> and saved rereadings shown in <strong>Today</strong>, including Daily Mirror text from older entries</li>
           <li>Weekly, trial weekly, custom/ad-hoc reports, and other generated insight outputs available in the app</li>
-          <li>Attribution or selection data when you indicate what most influenced your day</li>
+          <li>A moment you select as standing out, and activity corrections you apply before saving</li>
           <li>Timestamps, local date, and time zone data used to align entries correctly</li>
           <li>Historical entries and related metadata so you can review your past reflections</li>
         </ul>
@@ -269,7 +274,7 @@
         <p>To keep betterday working reliably and securely, we may collect limited technical and usage data such as:</p>
         <ul>
           <li>App version and platform</li>
-          <li>Feature interaction events, such as sign-in, recording flow steps, report generation, Daily Mirror interactions, and paywall events</li>
+          <li>Feature interaction events, such as sign-in, recording flow steps, report generation, daily reflection interactions, and paywall events</li>
           <li>Notification permission and preference events</li>
           <li>Basic error and failure diagnostics</li>
           <li>Coarse network state information such as wifi, cellular, or offline</li>
@@ -304,7 +309,8 @@
           <li>Authenticate you and maintain your account</li>
           <li>Support guest tryout flows and later link them to a full account if you sign up</li>
           <li>Record, store, and display your daily reflections</li>
-          <li>Generate transcripts, extracted activities, Daily Mirror text, and insight outputs</li>
+          <li>Generate transcripts, activities, daily closing reflections, saved rereadings, and reports</li>
+          <li>Use your weekly focus to guide reflection questions and relevant weekly report content</li>
           <li>Show your history, routines, and weekly reports</li>
           <li>Manage subscriptions and paid feature access</li>
           <li>Send local reminders if you enable notifications</li>
@@ -318,25 +324,24 @@
       </section>
 
       <section id="how-ai-and-speech-processing-works">
-        <h2>5. How AI and speech processing works</h2>
-        <p>betterday uses AI and speech technologies in two main ways.</p>
-
-        <h3>A. Firebase AI / Google AI</h3>
-        <p>betterday uses AI services through Firebase AI / Google AI for features such as:</p>
+        <h2>5. How recordings and AI processing work</h2>
+        <h3>From recording to reflection</h3>
+        <p>betterday uses your microphone to record your reflection. The recording is sent to Google’s Gemini API through Firebase AI Logic to create a transcript. Transcription and AI processing require an internet connection.</p>
+        <p>We also send relevant reflection content to Google for:</p>
         <ul>
-          <li>Full transcription of recorded reflections</li>
           <li>Activity and routine analysis</li>
-          <li>Daily Mirror generation</li>
+          <li>Daily closing reflections and saved rereadings</li>
           <li>Weekly report generation and related insight features</li>
           <li>Routine alias generation to improve routine recognition</li>
         </ul>
-        <p>To provide these features, we may send the relevant reflection content or routine titles to those services. We design prompts and requests to avoid unnecessarily including direct account identifiers such as your email address.</p>
-        <p>However, your reflection content itself may contain personal information if you choose to say it out loud or type it. In addition, service providers may receive standard technical metadata needed to operate their systems under their own terms and privacy policies.</p>
+        <p>Depending on the feature, this can include your transcript, reviewed activities, mood, selected moment, or weekly focus. We design requests to avoid unnecessarily including direct account identifiers such as your email address. Your reflection itself may still contain personal information you choose to share.</p>
 
-        <h3>B. Apple Speech recognition during recording</h3>
-        <p>While you are speaking, betterday may use Apple Speech recognition to detect routine-related words in real time and improve the in-app recording experience.</p>
-        <p>The app prefers on-device speech recognition when available. In some cases, depending on device or language support, Apple’s speech service may be used instead.</p>
-        <p>This live speech recognition is separate from the later AI processing used for full transcript and insight generation.</p>
+        <h3>Words to recognize</h3>
+        <p>Names, places, projects, and other words you add are saved on your device. They are also included as spelling and context hints when your audio is sent for transcription. Local storage does not mean these hints stay exclusively on your device.</p>
+
+        <h3>Google’s processing of requests</h3>
+        <p>Google receives the content needed for these features and technical metadata needed to operate its services. Its processing and retention of that data are governed by the applicable service terms. See <a href="https://firebase.google.com/support/privacy">Firebase’s privacy information</a> and the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</p>
+        <p>Deleting a temporary recording from your iPhone does not itself delete data already sent to Google or establish how long Google retains it.</p>
 
         <h3>What we recommend</h3>
         <p>If you are concerned about privacy, avoid including highly sensitive information in your entries, such as:</p>
@@ -354,25 +359,28 @@
         <h3 id="on-your-device">6.1 On your device</h3>
         <p>Some data is stored locally on your device, including for example:</p>
         <ul>
-          <li>Temporary audio files created during recording and processing</li>
-          <li>Cached or restored copies of recent entry data</li>
-          <li>Guest tryout draft data</li>
+          <li>Temporary audio files used during recording, processing, and retries</li>
+          <li>Completed entries, including entries waiting to sync to your account, and cached recent entry data</li>
+          <li>Your completed guest tryout entry, retained locally so it can be added to your account after sign-in</li>
           <li>Your local nickname</li>
           <li>Notification preferences and app settings</li>
           <li>Words to recognize that you save locally on your device</li>
           <li>Activity detail preference and related local settings</li>
           <li>Legacy on-device history data, where applicable</li>
         </ul>
+        <p>When you finish logging with an account, the completed entry is saved on your iPhone first and synced afterward. If syncing is delayed, the app retries automatically. This does not make transcription or AI processing available offline.</p>
+        <p>An unfinished recording is different from a completed entry. Keep the processing flow open while retrying; recovery after closing the app is not guaranteed.</p>
+        <p>Temporary audio may remain on your device while processing finishes or is retried. It is removed from the device after the entry is saved.</p>
         <p>Local device storage is protected by the security controls of your device, such as passcode, Face ID, or Touch ID.</p>
 
         <h3 id="in-firebase-google-cloud">6.2 In Firebase / Google Cloud</h3>
-        <p>The main copy of your account-linked app data is stored using Firebase / Google Cloud services, including:</p>
+        <p>Your completed entries are synced to Firebase / Google Cloud and linked to your account. Account data stored there includes:</p>
         <ul>
           <li>Authentication records</li>
           <li>Session and reflection documents</li>
           <li>Transcript and mood data</li>
           <li>Weekly Compass intentions and related aliases</li>
-          <li>Daily Mirror text</li>
+          <li>Daily closing reflections and saved rereadings, including older Daily Mirror text</li>
           <li>Weekly, trial weekly, custom/ad-hoc reports, and stored insight periods</li>
           <li>Related metadata used to support the app</li>
           <li>Certain monetization metadata related to paywalls and entitlement syncing</li>
@@ -382,7 +390,7 @@
         <h3 id="with-subscription-and-platform-providers">6.3 With subscription and platform providers</h3>
         <p>Some data is also processed by third-party platform providers that help deliver the app, including:</p>
         <ul>
-          <li>Apple, for App Store subscriptions, Sign in with Apple, and certain speech/OS-level services</li>
+          <li>Apple, for App Store subscriptions, Sign in with Apple, and operating-system services</li>
           <li>RevenueCat, for subscription entitlement and customer-management flows</li>
         </ul>
 
@@ -397,7 +405,7 @@
           <li>Delete individual saved entries where supported in the app</li>
           <li>Delete your entire account and associated data from within the app</li>
         </ul>
-        <p>After deletion, some data may remain temporarily in backups, logs, or provider recovery systems for a limited period, as is standard with cloud infrastructure.</p>
+        <p>Deletion from the app, account storage, and provider systems can follow different processes. Some data may remain temporarily in backups, logs, or provider recovery systems under the applicable retention policies. See <a href="#how-ai-and-speech-processing-works">Google’s processing of AI requests</a> for provider information.</p>
       </section>
 
       <section id="how-we-share-your-data">
@@ -406,7 +414,7 @@
         <p>We may share data with service providers only as needed to operate betterday, such as:</p>
         <ul>
           <li>Google / Firebase, for authentication, database hosting, analytics, app security, and AI features</li>
-          <li>Apple, for Sign in with Apple, App Store subscriptions, and certain speech-related processing</li>
+          <li>Apple, for Sign in with Apple, App Store subscriptions, and operating-system services</li>
           <li>Google Sign-In services, if you choose Google login</li>
           <li>RevenueCat, for subscription and entitlement management</li>
         </ul>
@@ -445,7 +453,7 @@
         <p>betterday includes an in-app account deletion option.</p>
         <p>To delete your account in the app:</p>
         <ul>
-          <li>Open Settings</li>
+          <li>Open <strong>More &gt; Settings</strong></li>
           <li>Tap <strong>Delete account &amp; data</strong></li>
           <li>Confirm the deletion</li>
         </ul>
@@ -454,6 +462,7 @@
 
         <h3 id="access-correction-and-other-requests">9.3 Access, correction, and other requests</h3>
         <p>You can view much of your stored reflection data directly in the app.</p>
+        <p>A full in-app data export is not currently available. You can contact us to make a data request.</p>
         <p>If you believe data is inaccurate, or you want to request deletion or other privacy-related help, contact us at <a href="mailto:hello@trybetterday.com"><strong>hello@trybetterday.com</strong></a>.</p>
         <p>If you are in a region with specific privacy rights, such as the EU/EEA or UK, you may have rights including:</p>
         <ul>
@@ -492,6 +501,7 @@
         <h2>13. Contact us</h2>
         <p>If you have questions, concerns, or privacy-related requests, contact us at:</p>
         <p><strong><a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a></strong></p>
+        <p>For help using the app, visit <a href="/support">betterday support</a>.</p>
       </section>
     </article>
   </main>

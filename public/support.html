@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>betterday – support</title>
-  <meta name="description" content="Help and support for betterday, the voice-first reflection app." />
+  <meta name="description" content="Get help with betterday: recording your day, weekly reports, subscriptions, privacy, and troubleshooting for app version 1.3.8." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@
       padding-left: 14px;
     }
 
-    li::before {
+    ul > li::before {
       content: "-";
       position: absolute;
       left: 0;
@@ -140,6 +140,52 @@
     }
 
     .toc h2 { margin-top: 0; }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 20px;
+      margin-bottom: 0;
+    }
+
+    .toc-list li { margin-bottom: 0; }
+
+    .note {
+      padding: 14px 16px;
+      border-left: 3px solid rgba(0, 23, 16, 0.4);
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 0 8px 8px 0;
+    }
+
+    details {
+      border-bottom: 1px solid rgba(0, 23, 16, 0.16);
+      padding: 14px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    details[open] summary { margin-bottom: 12px; }
+    details > :last-child { margin-bottom: 0; }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    a { overflow-wrap: anywhere; }
+    [id] { scroll-margin-top: 20px; }
+
+    @media (max-width: 560px) {
+      main { padding: 24px 16px 40px; }
+      .card { padding: 24px 20px; }
+      .toc-list { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -147,349 +193,162 @@
     <article class="card">
       <header>
         <h1>betterday – support</h1>
-        <p class="muted">Version 1.1<br />Last Updated: June 21, 2026</p>
+        <p class="muted">For app version 1.3.8<br />Last reviewed: <time datetime="2026-11-30">November 30, 2026</time></p>
       </header>
 
-      <nav class="toc">
-        <h2 id="table-of-contents">Table of contents</h2>
+      <section id="about-betterday" aria-label="About betterday">
+        <p>A little help with your daily reflection. Find out how to record a day, revisit it, and get things working again.</p>
+        <p>Need a hand? Email <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>.</p>
+      </section>
+
+      <nav class="toc" aria-labelledby="table-of-contents">
+        <h2 id="table-of-contents">Find help</h2>
         <ul class="toc-list">
-          <li><a href="#about-betterday">About betterday</a></li>
-          <li><a href="#contact-support">Contact &amp; support</a></li>
           <li><a href="#getting-started">Getting started</a></li>
-          <li><a href="#free-tryout-account-creation-and-sign-in">Free tryout, account creation, and sign-in</a></li>
           <li><a href="#recording-your-day">Recording your day</a></li>
-          <li><a href="#daily-mirror-weekly-compass-and-reports">Daily Mirror, Weekly Compass, and reports</a></li>
-          <li><a href="#history-calendar-and-saved-entries">History, calendar, and saved entries</a></li>
-          <li><a href="#subscription-billing-and-restore-purchases">Subscription, billing, and restore purchases</a></li>
-          <li><a href="#notifications">Notifications</a></li>
-          <li><a href="#data-and-privacy">Data &amp; privacy (short version)</a></li>
-          <li><a href="#faq">Frequently asked questions (FAQ)</a></li>
+          <li><a href="#daily-mirror-weekly-compass-and-reports">Reflections &amp; weekly reports</a></li>
+          <li><a href="#history-calendar-and-saved-entries">History &amp; saved entries</a></li>
+          <li><a href="#subscription-billing-and-restore-purchases">Subscription &amp; purchases</a></li>
+          <li><a href="#notifications">Reminders</a></li>
+          <li><a href="#personalization">Personalization</a></li>
+          <li><a href="#data-and-privacy">Data &amp; privacy</a></li>
+          <li><a href="#faq">Troubleshooting &amp; common questions</a></li>
+          <li><a href="#contact-support">Contact support</a></li>
         </ul>
       </nav>
 
-      <section id="about-betterday">
-        <h2>About betterday</h2>
-        <p>betterday is a voice-first daily reflection app built around a simple question:</p>
-        <p><strong>“Was today a good day?”</strong></p>
-        <p>You speak about your day, betterday turns that reflection into text, helps identify what happened, asks how the day felt, and helps you notice patterns over time.</p>
-        <p>Depending on how you use the app, betterday can help you:</p>
-        <ul>
-          <li>capture what actually happened in your day</li>
-          <li>track mood over time</li>
-          <li>notice how activities and routines relate to how you feel</li>
-          <li>generate weekly reflections and insights</li>
-          <li>see a short Daily Mirror after saving a day</li>
-        </ul>
-      </section>
-
-      <section id="contact-support">
-        <h2>Contact &amp; support</h2>
-        <p>If you need help, want to report a bug, or want to share feedback, contact:</p>
-        <p><a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a></p>
-        <p>When you write, it helps to include:</p>
-        <ul>
-          <li>your sign-in method (Apple or Google)</li>
-          <li>your iPhone model and iOS version</li>
-          <li>a short description of what happened</li>
-          <li>screenshots or a screen recording, if possible</li>
-        </ul>
-      </section>
-
       <section id="getting-started">
         <h2>Getting started</h2>
-        <p>You can start using betterday in two ways:</p>
-        <h3>1. Try without an account</h3>
-        <p>If you want to try the experience first, you can start with the guest tryout. This lets you record a day and see your summary before creating an account.</p>
-        <h3>2. Sign in</h3>
-        <p>You can sign in with:</p>
-        <ul>
-          <li>Sign in with Apple</li>
-          <li>Sign in with Google</li>
-        </ul>
-        <p>Signed-in use is the main ongoing betterday experience.</p>
-
-        <h3>Typical daily flow</h3>
+        <p>betterday works on <strong>iPhone with iOS 18.4 or later</strong>. Android is not currently supported.</p>
+        <h3 id="free-tryout-account-creation-and-sign-in">Try it out or sign in</h3>
+        <p>You can try your first reflection without an account. Choose today or yesterday before recording; that choice stays with your tryout entry. The completed entry stays on your device, and betterday can help add it to your account when you sign in.</p>
+        <p>For ongoing use, sign in with <strong>Apple or Google</strong>. To sign out, go to <strong>More &gt; Settings &gt; Sign out</strong>.</p>
+        <h3>Your daily reflection</h3>
         <ol>
-          <li>Tap the main record button.</li>
-          <li>Speak naturally about your day.</li>
-          <li>betterday transcribes and analyzes what you said.</li>
-          <li>You rate how the day felt.</li>
-          <li>Your day is saved to your history.</li>
-          <li>You may be invited to see your Daily Mirror.</li>
+          <li>Tap the record button and speak about your day.</li>
+          <li>Follow a short breathing pause while betterday prepares your reflection. Processing may take a little longer than the pause.</li>
+          <li>Rate how the day felt, then choose a moment that stood out if you wish.</li>
+          <li>Optionally use <strong>Edit activities</strong> to correct what was picked up, then finish logging to save your day.</li>
         </ol>
-      </section>
-
-      <section id="free-tryout-account-creation-and-sign-in">
-        <h2>Free tryout, account creation, and sign-in</h2>
-        <p>betterday includes a guest tryout so you can experience the product before committing to an account.</p>
-        <h3>Guest tryout</h3>
-        <p>In the tryout, you can:</p>
-        <ul>
-          <li>record a day without signing in first</li>
-          <li>choose whether you are logging today or yesterday</li>
-          <li>save a local draft on your device</li>
-        </ul>
-        <p>If you later create an account or sign in, betterday can help upload that saved tryout entry to your account.</p>
-
-        <h3>Sign-in options</h3>
-        <p>betterday currently supports:</p>
-        <ul>
-          <li>Apple</li>
-          <li>Google</li>
-        </ul>
-        <p>betterday does not store your password directly. Authentication is handled by the sign-in provider you choose.</p>
-
-        <h3>Sign out</h3>
-        <p>You can sign out from:<br /><strong>More &gt; Settings &gt; Sign out</strong></p>
       </section>
 
       <section id="recording-your-day">
         <h2>Recording your day</h2>
-        <p>betterday is designed to be a short, focused reflection tool.</p>
-        <h3>How recording works</h3>
-        <ul>
-          <li>betterday asks for microphone access so you can record your reflection.</li>
-          <li>During recording, the app may use Apple speech recognition to support the live voice-first experience.</li>
-          <li>After recording, your audio is processed to create a transcript and analyze the day.</li>
-          <li>Signed-in daily logging allows one saved entry per day.</li>
-        </ul>
-
-        <h3>Recording length</h3>
-        <p>betterday has a 5-minute recording limit.</p>
-        <p>This is intentional. We believe the best reflections are usually short and focused:</p>
-        <ul>
-          <li>around 1 to 2 minutes is ideal for most days</li>
-          <li>the extra time up to 5 minutes is there so you do not feel rushed</li>
-        </ul>
-        <p>If you regularly feel you need much longer to process your day, we recommend using a longer-form journaling tool. betterday is meant to help you close the loop on the day with clarity, not turn into a long journal session.</p>
-
-        <h3>What happens at 5 minutes</h3>
-        <p>When you reach the limit, the recording stops automatically. You can then choose to:</p>
-        <ul>
-          <li>analyze the day</li>
-          <li>start recording over</li>
-          <li>discard and delete the take</li>
-        </ul>
+        <p>Allow <strong>microphone access</strong> to record. Your audio is then processed using AI through Google to create a transcript and prepare your reflection. You need an <strong>internet connection</strong> for this step.</p>
+        <h3>How long can I record?</h3>
+        <p>One or two minutes is usually enough, with a maximum of <strong>five minutes</strong>. At the limit, recording stops and you can choose <strong>Analyze day</strong>, <strong>Start recording over</strong>, or <strong>Discard and delete</strong>.</p>
+        <p class="note"><strong>Choose within 30 seconds of reaching the limit.</strong> If you take no action, the recording is automatically discarded.</p>
+        <h3>Logging yesterday or today</h3>
+        <p>You can save one entry per day. In your regular daily flow, finishing between <strong>midnight and 11 a.m. local time</strong> lets you choose yesterday or today. Yesterday is unavailable if it already has an entry.</p>
+        <p>The time when you save determines the choice, even if you started recording earlier. From 11 a.m., the entry is saved for today. During your first tryout, the day you chose before recording is used instead.</p>
+        <p>If preparation is slow, keep the flow open and use <strong>Try again</strong> when offered. See <a href="#faq">troubleshooting</a> before leaving an unfinished entry.</p>
       </section>
 
       <section id="daily-mirror-weekly-compass-and-reports">
-        <h2>Daily Mirror, Weekly Compass, and reports</h2>
-        <h3>Daily Mirror</h3>
-        <p>After you save a day, betterday may offer you a Daily Mirror.</p>
-        <p>Daily Mirror is a short reflective line generated from:</p>
-        <ul>
-          <li>your saved transcript</li>
-          <li>your mood rating for that day</li>
-        </ul>
-        <p>If generated successfully, it is saved with that day and can appear again on your Today view and in your saved session details.</p>
-
-        <h3>Weekly Compass (Intentions)</h3>
-        <p>You can add personal intentions in:<br /><strong>More &gt; Settings &gt; Weekly Compass (Intentions)</strong></p>
-        <p>Intentions are the recurring themes, habits, or priorities you want betterday to keep in mind while you reflect. They can appear during recording and may be used to help organize your saved day and longer-term reflections.</p>
-
+        <h2>Reflections &amp; weekly reports</h2>
+        <h3>Daily reflection</h3>
+        <p>After you save, <strong>Worth noticing</strong> offers a short reflection on what you shared, your reviewed activities, your mood, and any moment you selected. If it cannot be prepared, your day is still saved and you may see a simple confirmation.</p>
+        <p>In <strong>Today</strong>, <strong>Your day</strong> can show a saved rereading of today’s entry. The calendar shows the original closing reflection when available; its wording may differ.</p>
+        <p>Today can also offer a question before you record or a memory from an earlier day. Tap <strong>Recall Day</strong> to open that past day’s details. Cards appear when content is available.</p>
+        <h3>Weekly Compass</h3>
+        <p>Choose one focus for the week: something you want to give attention to. In <strong>More &gt; Settings &gt; Weekly Compass (Intentions)</strong>, you can update it or choose no intention for that week. It can guide daily questions and be revisited in your weekly report when relevant.</p>
         <h3>Weekly reports</h3>
-        <p>betterday includes reports to help you zoom out and notice patterns across multiple days, including weekly reports and, where available, trial weekly or custom reports.</p>
-        <p>Reports may include themes such as:</p>
-        <ul>
-          <li>what helped your mood</li>
-          <li>what showed up on harder days</li>
-          <li>patterns across activities, routines, and mood</li>
-        </ul>
-        <p>Weekly reports are not available immediately on day one. The app unlocks them after you have logged enough days and, in the regular weekly flow, after the first week has had time to complete.</p>
+        <p>Open <strong>Insights</strong> to check progress, generate an available report, or reread a completed one. Reports explore what helped you recharge, what gave you momentum, and where your priorities pulled in different directions.</p>
+        <details>
+          <summary>When does a weekly report become available?</summary>
+          <ul>
+            <li><strong>Your first report:</strong> log at least five days within your first seven days after signing up. It can unlock before day seven.</li>
+            <li><strong>Regular reports:</strong> weeks run Monday to Sunday and need at least five logged days in that week. Reports become available on Sunday or after the week ends. Complete your first report first when the app requires it.</li>
+          </ul>
+          <p>If you missed the initial five-day requirement, check the status in Insights or <a href="#contact-support">contact support</a>. Five entries accumulated outside that first period do not automatically unlock the first report.</p>
+          <p>The first report is separate from any subscription free trial. Custom reports may also be offered where available.</p>
+        </details>
       </section>
 
       <section id="history-calendar-and-saved-entries">
-        <h2>History, calendar, and saved entries</h2>
-        <p>You can review your saved days inside the app.</p>
-
-        <h3>Historic recordings</h3>
-        <p>In <strong>More &gt; Historic recordings</strong>, you can browse past entries and open day details.</p>
-        <p>A saved day can include:</p>
-        <ul>
-          <li>transcript</li>
-          <li>activities</li>
-          <li>skipped activities</li>
-          <li>routines</li>
-          <li>mood</li>
-          <li>Daily Mirror, if available</li>
-        </ul>
-
-        <h3>Calendar day details</h3>
-        <p>You can also open a day from the calendar and review that day’s saved details.</p>
-
-        <h3>Deleting an entry</h3>
-        <p>You can delete entries from the history list using the iPhone list swipe gesture.</p>
-
-        <h3>Editing a saved entry</h3>
-        <p>betterday does not currently offer a full in-app flow for editing a saved day after it has been recorded and saved.</p>
+        <h2>History &amp; saved entries</h2>
+        <p>Open <strong>More &gt; Historic recordings</strong> to review past transcripts, activities, routines, and mood. You can also open a day from the calendar, including its closing reflection when available.</p>
+        <p>To delete an entry, swipe it in the history list.</p>
+        <details>
+          <summary>Can I correct an entry?</summary>
+          <p><strong>Before saving:</strong> after rating your day, tap <strong>Edit activities</strong> to rename or remove detected activities. You can undo the last deletion, apply your changes, or cancel them.</p>
+          <p><strong>After saving:</strong> full editing of a saved day is not currently available.</p>
+        </details>
       </section>
 
       <section id="subscription-billing-and-restore-purchases">
-        <h2>Subscription, billing, and restore purchases</h2>
-        <p>betterday uses subscriptions for Pro access.</p>
-
-        <h3>What Pro is used for</h3>
-        <p>Some features are part of the Pro experience, including:</p>
-        <ul>
-          <li>ongoing signed-in daily logging</li>
-          <li>Insights and report generation</li>
-          <li>subscription-managed paid features inside the main app experience</li>
-        </ul>
-
-        <h3>Where the paywall can appear</h3>
-        <p>Depending on what you are doing, the paywall may appear:</p>
-        <ul>
-          <li>after signup</li>
-          <li>when starting a signed-in recording</li>
-          <li>when trying to generate Insights</li>
-        </ul>
-
-        <h3>Manage subscription</h3>
-        <p>You can manage your subscription in:<br /><strong>More &gt; Subscription</strong></p>
-        <p>That screen includes:</p>
-        <ul>
-          <li>your current status (Free or Pro)</li>
-          <li>Upgrade</li>
-          <li>Restore Purchases</li>
-          <li>Customer Center</li>
-        </ul>
-
-        <h3>Trials and renewals</h3>
-        <p>If your subscription offer includes a free trial, Betterday may remind you before renewal if notifications are enabled. Exact pricing, trial length, renewal terms, and billing details are shown in the App Store purchase flow.</p>
+        <h2>Subscription &amp; purchases</h2>
+        <p><strong>Pro</strong> gives you ongoing signed-in daily logging and Insights/report generation. The app may invite you to subscribe after signup or when you open a paid feature.</p>
+        <p>Go to <strong>More &gt; Subscription</strong> to check your Free or Pro status, upgrade, use <strong>Restore Purchases</strong>, or open <strong>Customer Center</strong> to manage your subscription.</p>
+        <p>Pricing, any free trial, and renewal terms are shown in the App Store purchase flow. If notifications are enabled, betterday may remind you before a trial renews.</p>
       </section>
 
       <section id="notifications">
-        <h2>Notifications</h2>
-        <p>betterday includes optional notification reminders.</p>
-        <p>You can manage them in:<br /><strong>More &gt; Settings &gt; Notifications</strong></p>
-        <p>Current notification options include:</p>
+        <h2>Reminders</h2>
+        <p>In <strong>More &gt; Settings &gt; Notifications</strong>, manage <strong>All Notifications</strong>, <strong>Daily Log Reminder</strong>, and <strong>Weekly Report Reminder</strong>.</p>
+        <p>The daily reminder nudges you if you have not logged that day. Weekly reminders help you remember a pending report. If reminders are blocked, allow notifications for betterday in iPhone Settings.</p>
+      </section>
+
+      <section id="personalization">
+        <h2>Personalization</h2>
+        <p>In <strong>More &gt; Settings</strong>, you can adjust:</p>
         <ul>
-          <li>All Notifications</li>
-          <li>Daily Log Reminder</li>
-          <li>Weekly Report Reminder</li>
+          <li><strong>Activity detail:</strong> choose how much detail is used to describe activities.</li>
+          <li><strong>Words to recognize:</strong> add names, places, or projects to help with transcription. These words are saved on your device and sent as spelling and context hints when your audio is transcribed.</li>
         </ul>
-
-        <h3>Daily reminder</h3>
-        <p>The daily reminder is meant to nudge you only if you have not logged that day.</p>
-
-        <h3>Weekly reminder</h3>
-        <p>The weekly reminder is used to remind you when a weekly report is pending, including Sunday reminders and a Monday fallback.</p>
-
-        <h3>Activity detail</h3>
-        <p>You can choose how much detail betterday uses when describing activities in:<br /><strong>More &gt; Settings &gt; Activity detail</strong></p>
-
-        <h3>Words to recognize</h3>
-        <p>You can add names, projects, places, or other words in:<br /><strong>More &gt; Settings &gt; Words to recognize</strong></p>
-        <p>These terms are stored locally on your device and help betterday better recognize words that often appear in your reflections.</p>
-
-        <p>If notifications are blocked at the iPhone level, betterday will ask you to manage them in iPhone Settings.</p>
       </section>
 
       <section id="data-and-privacy">
-        <h2>Data &amp; privacy (short version)</h2>
-        <p>Your app data is stored using Firebase / Firestore and tied to your account.</p>
-        <p>betterday uses AI services to:</p>
-        <ul>
-          <li>transcribe your recording</li>
-          <li>analyze your day</li>
-          <li>generate features such as Daily Mirror and insights</li>
-        </ul>
-        <p>betterday does not rely on third-party ads or cross-app ad tracking.</p>
-        <p>Local recording files are used during processing and completed local recording files are removed from the device after a successful save flow.</p>
-        <p>You can delete your account and associated app data in the app.</p>
-        <p>For full details, please read the betterday Privacy Policy.</p>
+        <h2>Data &amp; privacy</h2>
+        <p>When you finish logging, your completed entry is saved on your iPhone, then synced to your account. If syncing is delayed, betterday retries automatically. Transcription and AI processing still need internet access.</p>
+        <p>Account data is stored using Firebase / Google Cloud. Temporary audio can remain on your device during processing or retries and is removed after the entry is saved. betterday does not serve third-party ads or track you across other apps for advertising.</p>
+        <p>Read the <a href="/privacy">Privacy Policy</a> for details about data processing and access.</p>
+        <details>
+          <summary>How do I delete my account or request my data?</summary>
+          <p>Go to <strong>More &gt; Settings &gt; Delete account &amp; data</strong>. Deletion is permanent, and Apple or Google may ask you to sign in again for security.</p>
+          <p>A full in-app export is not currently available. For a data request or help with deletion, email <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>.</p>
+        </details>
       </section>
 
       <section id="faq">
-        <h2>Frequently asked questions (FAQ)</h2>
+        <h2>Troubleshooting &amp; common questions</h2>
+        <details>
+          <summary>My reflection is taking a long time or failed. What should I do?</summary>
+          <p>Check your connection. You can keep waiting or tap <strong>Try again</strong> when it becomes available. betterday reuses the existing transcript or recording, so you do not need to record again.</p>
+          <p><strong>Keep the current flow open.</strong> Exiting discards the unsaved recording and edits. Recovery after closing the app is not guaranteed.</p>
+          <p>If the message says the recording is no longer available, leave the flow and record again. If the flow stops responding entirely, reopening the app or restarting your iPhone may help, but an unsaved entry may be lost.</p>
+        </details>
+        <details>
+          <summary>The app is not recording or transcribing my voice</summary>
+          <p>Check microphone permission for betterday in iPhone Settings. Transcription also needs a working internet connection.</p>
+          <p>If you already recorded and processing is pending, keep that flow open and use <strong>Try again</strong> when offered. If the problem continues, <a href="#contact-support">contact support</a> with the error message.</p>
+        </details>
+        <details>
+          <summary>Why can’t I choose yesterday?</summary>
+          <p>In the regular daily flow, yesterday is only available when you save before 11 a.m. local time, and only if that day has no saved entry. Starting a recording before 11 a.m. does not reserve the choice.</p>
+          <p>During the first tryout, the day is chosen before recording instead.</p>
+        </details>
+        <details>
+          <summary>Is my entry saved if syncing or the closing reflection fails?</summary>
+          <p>A <strong>completed entry</strong> is saved on your iPhone first. If account syncing is delayed, the app retries automatically. A missing Worth noticing reflection does not delete the saved day.</p>
+          <p>An <strong>unfinished recording</strong> is different: keep the processing flow open while retrying. It cannot be guaranteed to return after you close the app.</p>
+        </details>
+        <details>
+          <summary>I paid for Pro, but my access is missing</summary>
+          <p>Open <strong>More &gt; Subscription</strong> and use <strong>Restore Purchases</strong>. If Pro still does not appear, <a href="#contact-support">contact support</a> with your sign-in method and the status shown on that screen.</p>
+        </details>
+      </section>
 
-        <h3>1. Is my data private?</h3>
-        <p>betterday uses your data to provide the product’s core features: transcription, daily analysis, saved history, Daily Mirror, and insights. We do not use the app to serve third-party ads or track you across other apps.</p>
-        <p>For full details, please read the Privacy Policy.</p>
-
-        <h3>2. Do you or anyone else read my entries?</h3>
-        <p>Not as part of normal app use. Your entries are primarily processed automatically to power the app’s features.</p>
-        <p>In limited cases, we may need to review relevant data or logs to investigate a support issue, abuse report, or serious bug.</p>
-
-        <h3>3. Why does the app need microphone access and speech recognition?</h3>
-        <p>betterday is a voice-first app.</p>
-        <p>We ask for microphone access so you can record your reflection. The app also uses speech technology as part of the recording experience and transcript pipeline.</p>
-        <p>If you deny microphone access, recording will not work.</p>
-
-        <h3>4. The app is not recording or transcribing my voice</h3>
-        <p>Try this:</p>
+      <section id="contact-support">
+        <h2>Contact support</h2>
+        <p>For help, bugs, feedback, or feature ideas, email <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>. You can also use <strong>More &gt; Settings &gt; Send feedback</strong>.</p>
+        <p>For a problem with the app, please include:</p>
         <ul>
-          <li>check microphone permission in iPhone Settings</li>
-          <li>make sure you have an internet connection</li>
-          <li>close and reopen the app</li>
-          <li>restart your iPhone if needed</li>
+          <li>Your betterday version and build, iPhone model, and iOS version.</li>
+          <li>Whether you use Apple, Google, or the guest tryout.</li>
+          <li>What you were doing, the exact error message, and whether your entry was saved.</li>
         </ul>
-        <p>If it still fails, email <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a> with details.</p>
-
-        <h3>5. The AI analysis failed or is very slow</h3>
-        <p>Possible reasons include:</p>
-        <ul>
-          <li>weak or unstable internet</li>
-          <li>temporary AI or backend issues</li>
-          <li>a recording that was longer or harder to process</li>
-        </ul>
-        <p>Try this:</p>
-        <ul>
-          <li>check your connection</li>
-          <li>try again a little later</li>
-          <li>keep your reflection shorter and more focused</li>
-        </ul>
-        <p>If your day was already saved, Daily Mirror failing does not delete the saved day.</p>
-
-        <h3>6. What is Daily Mirror?</h3>
-        <p>Daily Mirror is a short reflective output generated after you save a day. It uses your saved transcript and mood rating to create a brief mirror back to you.</p>
-        <p>If generation succeeds, it is stored with that day.</p>
-
-        <h3>7. Why is recording limited to 5 minutes?</h3>
-        <p>Because betterday is designed for focused reflection, not long-form journaling.</p>
-        <p>We think:</p>
-        <ul>
-          <li>1 to 2 minutes is usually the sweet spot</li>
-          <li>5 minutes gives you enough slack so you do not feel rushed</li>
-        </ul>
-        <p>If you regularly need more time than that to log your day, a journaling app is probably a better fit.</p>
-
-        <h3>8. How do weekly reports work?</h3>
-        <p>Weekly reports unlock after you have logged enough days. They help you look across multiple days and notice mood, routine, and activity patterns rather than just one day in isolation.</p>
-
-        <h3>9. What does Pro unlock?</h3>
-        <p>Pro is used for the ongoing full Betterday experience, including signed-in daily logging and Insights/report generation.</p>
-
-        <h3>10. How do I restore purchases or manage my subscription?</h3>
-        <p>Go to:<br /><strong>More &gt; Subscription</strong></p>
-        <p>You can:</p>
-        <ul>
-          <li>check your status</li>
-          <li>upgrade</li>
-          <li>restore purchases</li>
-          <li>open Customer Center</li>
-        </ul>
-
-        <h3>11. How do I delete my account and all my data?</h3>
-        <p>Go to:<br /><strong>More &gt; Settings &gt; Delete account &amp; data</strong></p>
-        <p>Deletion is permanent. In some cases, Apple or Google may require you to sign in again before deletion can be completed for security reasons.</p>
-        <p>If you run into problems, contact <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>.</p>
-
-        <h3>12. Can I export my data?</h3>
-        <p>betterday does not currently offer a full in-app export feature.</p>
-        <p>If you have a specific data request, contact <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>.</p>
-
-        <h3>13. Which devices and iOS versions are supported?</h3>
-        <p>betterday currently supports:</p>
-        <ul>
-          <li>iPhone</li>
-          <li>iOS 18.4 or later</li>
-        </ul>
-        <p>betterday does not currently support Android.</p>
-
-        <h3>14. How do I send feedback or request a feature?</h3>
-        <p>You can use:<br /><strong>More &gt; Settings &gt; Send feedback</strong><br />or email <a href="mailto:hello@trybetterday.com">hello@trybetterday.com</a>.</p>
-        <p>If you are sending a feature request, include what you want to do and why it would matter in your daily use.</p>
+        <p>If you attach a screenshot, crop out private reflections and any unnecessary personal details.</p>
       </section>
     </article>
   </main>
