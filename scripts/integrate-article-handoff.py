@@ -64,7 +64,7 @@ def integrate(package, slug, replace_sample=None, metadata_approval=None, root=R
             "source_delivery_status": state[1], "manifest_sha256": delivery["manifest_sha256"],
             "payload_sha256": delivery["payload_sha256"], "body_sha256": receiver.sha256(body.encode()),
             "metadata_approval_decision": metadata_approval, "release_approval_decision": None,
-            "conversion": "editorial-markdown-subset/1"}}
+            "conversion": "editorial-markdown-subset/2"}}
     if subtitle is not None:
         record["subtitle"] = subtitle
     content = root / "content/articles"

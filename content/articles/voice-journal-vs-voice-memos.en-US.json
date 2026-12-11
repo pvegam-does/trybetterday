@@ -1,0 +1,36 @@
+{
+  "status": "approved",
+  "preview_enabled": false,
+  "content_id": "voice-journal-vs-voice-memos",
+  "slug": "voice-memos-as-a-journal",
+  "language": "en-US",
+  "title": "Voice Memos as a Journal: When Is It Enough?",
+  "seo_title": "Voice Memos as a Journal: When Is It Enough?",
+  "description": "Voice Memos can be enough if you want to keep your voice and choose which days to revisit. See what a guided daily and weekly reflection might add.",
+  "body_file": "voice-journal-vs-voice-memos.en-US.html",
+  "author": null,
+  "published": "2026-12-11",
+  "updated": null,
+  "sources": [],
+  "related": [
+    "voice-journaling-vs-writing-which-fits-your-evening",
+    "review-your-week-without-performance-review"
+  ],
+  "product_invitation": false,
+  "handoff": {
+    "contract_version": "1.0",
+    "delivery_id": "voice-journal-vs-voice-memos-r5-en-US-2026-12-11-01",
+    "editorial_revision": "r5",
+    "source_delivery_status": "prepared",
+    "manifest_sha256": "76f10881c296ae4b569d284c536e52b3ee11bdaf642eff898d829aa7d7f84408",
+    "payload_sha256": {
+      "article.md": "0941adaf44f06bceb13531b1af25e7c225871da8ca017233d557b25b6d94260d",
+      "metadata.md": "c7b61149f357f3768230f285256b55640804e8af256477e6e48edb1d6f94c251"
+    },
+    "body_sha256": "f14d8386b501156917ed118f46e60153dbbbf25a7ab9be31ab50830c429d0dd9",
+    "metadata_approval_decision": "C-memos-approval-D06",
+    "release_approval_decision": "WEB-06",
+    "conversion": "editorial-markdown-subset/2"
+  },
+  "subtitle": "Voice Memos can be enough if you want to keep your voice and choose which days to revisit. See what a guided daily and weekly reflection might add."
+}

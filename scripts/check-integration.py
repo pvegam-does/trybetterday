@@ -134,6 +134,17 @@ class IntegrationChecks(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 convert_article("# Title\n\n" + body)
 
+    def test_inline_links_keep_label_and_only_allow_https_or_site_paths(self):
+        _, body, blocks = convert_article("# Title\n\nRead [Betterday’s overview](https://www.trybetterday.com/) & [support](/support).")
+        self.assertIn('<a href="https://www.trybetterday.com/">Betterday’s overview</a> &amp; <a href="/support">support</a>.', body)
+        self.assertEqual(blocks[0]["text"], "Read Betterday’s overview & support.")
+        _, body, _ = convert_article("# Title\n\n[A guide](https://example.com/a?b=1&c=2)")
+        self.assertIn('href="https://example.com/a?b=1&amp;c=2"', body)
+        for link in ("[x](javascript:alert(1))", "[x](http://example.com/)", "[x](//example.com/)",
+                "[x](https://example.com/\"onmouseover)", "[*x*](https://example.com/)", "[x] (https://example.com/)"):
+            with self.subTest(link=link), self.assertRaises(ValueError):
+                convert_article("# Title\n\n" + link)
+
     def test_metadata_heading_must_match_approved_prose(self):
         file = self.package / "metadata.md"
         file.write_text(file.read_text().replace("- H1: A real title", "- H1: Another title"))
